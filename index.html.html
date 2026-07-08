@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agende uma consulta — Dor Crônica | Carmen's Medicinals</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --white:#FFFFFF;
+  --paper:#F8FBFD;
+  --blue-soft:#E9F5FB;
+  --blue:#159AD2;
+  --blue-ink:#0E7CA8;
+  --navy:#000539;
+  --orange:#FF8B00;
+  --muted:#666B85;
+  --line:#E7ECF3;
+  --font:'Plus Jakarta Sans', sans-serif;
+  --ease:cubic-bezier(.19,.78,.4,.98);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font);color:var(--navy);background:var(--white);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+h1,h2,h3,h4{font-family:var(--font);font-weight:700;color:var(--navy);line-height:1.1;letter-spacing:-.01em;}
+a{color:inherit;text-decoration:none;}
+img{max-width:100%;display:block;}
+section{padding:88px 6vw;}
+.container{max-width:1200px;margin:0 auto;}
+
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-ink);margin-bottom:16px;}
+.eyebrow::before{content:"";width:20px;height:2px;background:var(--orange);}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:15px;padding:15px 28px;border-radius:10px;border:none;cursor:pointer;transition:transform .3s var(--ease), box-shadow .3s var(--ease), background .3s var(--ease), border-color .3s var(--ease);}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 6px 18px -6px rgba(21,154,210,.5);}
+.btn-primary:hover{background:var(--blue-ink);box-shadow:0 10px 22px -6px rgba(21,154,210,.55);}
+.btn-primary:active{transform:translateY(1px);}
+.btn-ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line);}
+.btn-ghost:hover{border-color:var(--navy);}
+.btn-block{width:100%;}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease), transform .7s var(--ease);}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal-stag > *{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease), transform .6s var(--ease);}
+.reveal-stag.in > *{opacity:1;transform:translateY(0);}
+.reveal-stag.in > *:nth-child(1){transition-delay:.03s}
+.reveal-stag.in > *:nth-child(2){transition-delay:.06s}
+.reveal-stag.in > *:nth-child(3){transition-delay:.09s}
+.reveal-stag.in > *:nth-child(4){transition-delay:.12s}
+.reveal-stag.in > *:nth-child(5){transition-delay:.15s}
+.reveal-stag.in > *:nth-child(6){transition-delay:.18s}
+.reveal-stag.in > *:nth-child(7){transition-delay:.21s}
+.reveal-stag.in > *:nth-child(8){transition-delay:.24s}
+.reveal-stag.in > *:nth-child(9){transition-delay:.27s}
+.reveal-stag.in > *:nth-child(10){transition-delay:.30s}
+
+@media (prefers-reduced-motion: reduce){
+  .reveal,.reveal-stag > *{opacity:1 !important;transform:none !important;transition:none !important;}
+  html{scroll-behavior:auto;}
+}
+
+/* HEADER — enxuto, sem navegação de escape para uma LP de conversão */
+header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:20px 6vw;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-bottom:1px solid transparent;transition:padding .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease);}
+header.scrolled{padding:13px 6vw;border-color:var(--line);box-shadow:0 4px 20px -14px rgba(0,5,57,.25);}
+.logo{font-weight:800;font-size:19px;color:var(--navy);}
+.logo .dot{color:var(--orange);}
+.header-cta{display:flex;align-items:center;gap:10px;}
+.header-phone{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--muted);}
+@media (max-width:680px){.header-phone{display:none;}}
+
+/* HERO */
+.hero{padding:150px 6vw 0;}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start;}
+@media (max-width:960px){.hero-grid{grid-template-columns:1fr;}}
+.hero .badge-cond{display:inline-block;background:var(--blue-soft);color:var(--blue-ink);font-size:12px;font-weight:700;padding:6px 14px;border-radius:100px;margin-bottom:16px;}
+.hero h1{font-size:clamp(30px,4vw,48px);}
+.hero h1 .accent{color:var(--blue);}
+.hero p.lead{font-size:17px;color:var(--muted);max-width:520px;margin:20px 0 26px;}
+.hero-wa-note{margin-top:24px;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;}
+
+/* FORM CARD — captação de agendamento */
+.lp-form-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:30px 28px;box-shadow:0 24px 48px -32px rgba(0,5,57,.35);}
+.lp-form-card h2{font-size:19px;margin-bottom:6px;}
+.lp-form-card .sub{font-size:13px;color:var(--muted);margin-bottom:22px;}
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:6px;}
+.field input,.field select{width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--white);font-family:var(--font);font-size:14.5px;color:var(--navy);transition:border-color .25s var(--ease);}
+.field input:focus,.field select:focus{outline:none;border-color:var(--blue);}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media (max-width:420px){.field-row{grid-template-columns:1fr;}}
+.form-note{font-size:11.5px;color:#9599B0;margin-top:14px;line-height:1.5;}
+.form-success{display:none;margin-top:16px;padding:14px 16px;background:var(--blue-soft);border:1px solid var(--blue);border-radius:12px;font-size:13.5px;color:var(--blue-ink);font-weight:600;}
+.form-success.show{display:block;}
+
+/* TRUST BAR */
+.trust-bar{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 6vw;margin-top:64px;}
+.trust-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+@media (max-width:900px){.trust-grid{grid-template-columns:repeat(2,1fr);}}
+.trust-item{display:flex;align-items:center;gap:13px;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:15px 17px;transition:transform .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease);}
+.trust-item:hover{transform:translateY(-4px);border-color:var(--blue);box-shadow:0 14px 28px -18px rgba(21,154,210,.4);}
+.trust-icon{flex-shrink:0;width:36px;height:36px;border-radius:10px;background:var(--blue-soft);display:flex;align-items:center;justify-content:center;color:var(--blue-ink);}
+.trust-text strong{display:block;font-size:13px;font-weight:700;color:var(--navy);}
+.trust-text span{font-size:11.5px;color:var(--muted);}
+
+.section-head{max-width:620px;margin-bottom:44px;}
+.section-head h2{font-size:clamp(24px,2.8vw,34px);}
+.section-head p{color:var(--muted);font-size:16px;margin-top:12px;}
+
+/* BENEFÍCIOS POR CONDIÇÃO — cartão expansível, componente idêntico ao usado no site */
+.conditions-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;align-items:start;}
+@media (max-width:1100px){.conditions-grid{grid-template-columns:repeat(3,1fr);}}
+@media (max-width:640px){.conditions-grid{grid-template-columns:repeat(2,1fr);}}
+.cond-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px 20px;transition:transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease);}
+.cond-card:hover{transform:translateY(-5px);border-color:var(--blue);box-shadow:0 18px 34px -20px rgba(21,154,210,.4);}
+.cond-card.open{border-color:var(--blue);box-shadow:0 18px 34px -20px rgba(21,154,210,.4);}
+.cond-card.highlight{border-color:var(--blue);box-shadow:0 18px 34px -20px rgba(21,154,210,.4);}
+.cond-card.highlight .cond-icon{background:var(--blue);color:#fff;}
+.cond-icon{width:40px;height:40px;border-radius:10px;background:var(--blue-soft);display:flex;align-items:center;justify-content:center;color:var(--blue-ink);font-size:17px;margin-bottom:13px;transition:background .35s var(--ease), color .35s var(--ease);}
+.cond-card:hover .cond-icon,.cond-card.open .cond-icon{background:var(--blue);color:#fff;}
+.cond-card h3{font-size:16px;margin-bottom:6px;}
+.cond-card p.symptom{font-size:13px;color:var(--muted);margin-bottom:12px;}
+.cond-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:none;cursor:pointer;padding:0;font-size:12.5px;font-weight:700;color:var(--blue-ink);}
+.cond-toggle svg{transition:transform .35s var(--ease);}
+.cond-card.open .cond-toggle svg{transform:rotate(180deg);}
+.cond-panel{max-height:0;overflow:hidden;transition:max-height .45s var(--ease), margin-top .45s var(--ease);}
+.cond-card.open .cond-panel{margin-top:14px;}
+.cond-panel-inner{border-top:1px solid var(--line);padding-top:13px;}
+.cond-panel-inner p.label{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--navy);margin-bottom:8px;}
+.cond-panel-inner ul{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:14px;}
+.cond-panel-inner li{font-size:12.5px;color:var(--muted);padding-left:16px;position:relative;line-height:1.4;}
+.cond-panel-inner li::before{content:"";position:absolute;left:0;top:6px;width:6px;height:6px;border-radius:50%;background:var(--orange);}
+.cond-panel-inner .btn-primary{width:100%;justify-content:center;padding:11px 16px;font-size:13px;}
+
+.block-divider{border-top:1px solid var(--line);margin:52px 0 0;padding-top:52px;}
+
+/* JORNADA — stepper horizontal com progresso (sub-bloco fixo em todas as LPs, dentro do Bloco 2) */
+.stepper{position:relative;}
+.stepper-line{position:relative;height:2px;background:var(--line);margin:0 0 0 34px;border-radius:2px;}
+.stepper-line-fill{position:absolute;left:0;top:0;height:100%;width:0%;background:var(--blue);border-radius:2px;transition:width 1.1s var(--ease);}
+.stepper-line-fill::after{content:"";position:absolute;right:-5px;top:50%;width:12px;height:12px;border-radius:50%;background:var(--blue);transform:translateY(-50%);box-shadow:0 0 0 4px rgba(21,154,210,.22);opacity:0;transition:opacity .4s var(--ease) .6s;}
+.stepper-line-fill.filling::after{opacity:1;animation:tip-pulse 1.6s ease-out infinite;}
+@keyframes tip-pulse{0%,100%{box-shadow:0 0 0 4px rgba(21,154,210,.22);}50%{box-shadow:0 0 0 8px rgba(21,154,210,.1);}}
+.stepper-row{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:-19px;}
+@media (max-width:980px){.stepper-row{grid-template-columns:1fr;gap:0;margin-top:0;}.stepper-line{display:none;}}
+.step{display:flex;flex-direction:column;align-items:flex-start;}
+@media (max-width:980px){.step{flex-direction:row;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);}.step:last-child{border-bottom:none;}}
+.step-num{position:relative;width:38px;height:38px;border-radius:50%;background:var(--white);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14.5px;color:var(--muted);transition:border-color .4s var(--ease), background .4s var(--ease), color .4s var(--ease), transform .4s var(--ease);flex-shrink:0;}
+.step-num .num-text,.step-num .num-check{transition:opacity .3s var(--ease), transform .3s var(--ease);}
+.step-num .num-check{position:absolute;opacity:0;transform:scale(.4) rotate(-20deg);}
+.step.current .step-num{border-color:var(--blue);color:var(--blue-ink);transform:scale(1.12);}
+.step.current .step-num::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--blue);animation:step-pulse 1.7s ease-out infinite;}
+.step.completed .step-num{border-color:var(--blue);background:var(--blue);}
+.step.completed .step-num .num-text{opacity:0;transform:scale(.4) rotate(20deg);}
+.step.completed .step-num .num-check{opacity:1;transform:scale(1) rotate(0);}
+@keyframes step-pulse{0%{transform:scale(.85);opacity:.55}100%{transform:scale(1.6);opacity:0}}
+.step-card{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 16px;opacity:.5;transform:translateY(10px);transition:opacity .5s var(--ease), transform .5s var(--ease), border-color .4s var(--ease), background .4s var(--ease), box-shadow .4s var(--ease);flex:1;}
+.step.active .step-card{opacity:1;transform:translateY(0);}
+.step.current .step-card{background:var(--white);border-color:var(--blue);box-shadow:0 16px 32px -22px rgba(21,154,210,.5);}
+@media (max-width:980px){.step-card{margin-top:0;opacity:1;transform:none;background:var(--white);}}
+.step-card .tag{font-size:10.5px;font-weight:700;letter-spacing:.09em;color:var(--blue-ink);text-transform:uppercase;display:block;margin-bottom:6px;}
+.step-card h3{font-size:15.5px;margin-bottom:6px;}
+.step-card p{color:var(--muted);font-size:12.8px;line-height:1.5;}
+
+/* DEPOIMENTOS */
+.testi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+@media (max-width:900px){.testi-row{grid-template-columns:1fr;}}
+.testi-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px;}
+.stars{color:var(--orange);font-size:13px;letter-spacing:2px;margin-bottom:12px;}
+.testi-card p{font-size:14.5px;color:var(--navy);margin-bottom:18px;}
+.testi-who{display:flex;align-items:center;gap:11px;}
+.testi-avatar{width:38px;height:38px;border-radius:50%;background:var(--blue-soft);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--blue-ink);flex-shrink:0;}
+.testi-who strong{display:block;font-size:13.5px;}
+.testi-who span{font-size:12px;color:var(--muted);}
+.stats-note{font-size:12px;color:#9599B0;margin-top:26px;line-height:1.5;}
+
+/* CTA FINAL */
+.cta-final{background:var(--blue);border-radius:24px;color:#fff;padding:56px 6vw;text-align:center;margin-top:56px;}
+.cta-final h2{color:#fff;font-size:clamp(22px,3vw,32px);margin-bottom:12px;}
+.cta-final p{color:#E4F4FB;max-width:480px;margin:0 auto 26px;}
+.cta-final .btn-primary{background:#fff;color:var(--blue-ink);}
+.cta-final .btn-primary:hover{background:#F1FAFD;}
+
+/* FOOTER */
+footer{padding:48px 6vw 26px;border-top:1px solid var(--line);}
+.footer-row{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:26px;}
+footer p.disclaimer{font-size:13px;color:var(--muted);max-width:420px;}
+.footer-contact{font-size:13.5px;color:var(--muted);text-align:right;}
+.footer-contact strong{display:block;color:var(--navy);font-size:14px;margin-bottom:4px;}
+.footer-bottom{font-size:11.5px;color:#9599B0;padding-top:18px;border-top:1px solid var(--line);}
+
+/* WHATSAPP FAB */
+.wa-fab{position:fixed;bottom:22px;right:22px;z-index:200;width:56px;height:56px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 8px 24px -6px rgba(21,154,210,.6);}
+.wa-fab::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--blue);animation:pulse-ring 2.6s ease-out infinite;z-index:-1;}
+@keyframes pulse-ring{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.85);opacity:0}}
+
+::selection{background:var(--blue);color:#fff;}
+
+</style>
+</head>
+<body>
+
+
+<header id="siteHeader">
+  <div class="logo">carmen's<span class="dot">.</span> medicinals</div>
+  <div class="header-cta">
+    <span class="header-phone">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M6.5 10.5c1.6 3.2 4.3 5.9 7.5 7.5l2.5-2.5c.3-.3.8-.4 1.2-.3 1.3.4 2.7.7 4.1.7.7 0 1.2.5 1.2 1.2V21c0 .7-.5 1.2-1.2 1.2C10.4 22.2 1.8 13.6 1.8 3.2 1.8 2.5 2.3 2 3 2h3.9c.7 0 1.2.5 1.2 1.2 0 1.4.2 2.8.7 4.1.1.4 0 .9-.3 1.2L6.5 10.5z" stroke="currentColor" stroke-width="1.6"/></svg>
+      +55 11 5181-2020
+    </span>
+    <a href="#agendamento" class="btn btn-primary" style="padding:10px 20px;font-size:13.5px;">Agendar consulta</a>
+  </div>
+</header>
+
+
+<!-- BLOCO 1 — HERO + CAPTAÇÃO DE AGENDAMENTO -->
+<section class="hero">
+  <div class="hero-grid container">
+    <div class="reveal in">
+      <span class="badge-cond">Agendamento de consulta — Dor crônica</span>
+      <h1>Dor persistente que não responde mais aos tratamentos comuns <span class="accent">tem outro caminho, com acompanhamento médico.</span></h1>
+      <p class="lead">Ação analgésica e anti-inflamatória combinada, com prescrição, autorização Anvisa e importação guiadas em cada etapa do processo.</p>
+      <div class="hero-wa-note">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M17 14.2c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1s-.8 1-.9 1.2-.3.2-.6 0a8 8 0 01-2.3-1.5 8.7 8.7 0 01-1.6-2c-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5s0-.4 0-.5L8.9 6.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4a3.5 3.5 0 00-1.1 2.6c0 1.5 1.1 3 1.3 3.2.1.2 2.2 3.4 5.4 4.7.8.3 1.4.5 1.8.6.8.3 1.5.2 2-.1.6-.4 1.9-1.5 2.1-1.9.2-.4.2-.7.2-.8-.1-.1-.3-.2-.7-.4z" fill="var(--blue-ink)"/><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.5A10 10 0 1012 2z" stroke="var(--blue-ink)" stroke-width="1.6"/></svg>
+        Prefere falar direto? <a href="https://wa.me/551151812020" target="_blank" rel="noopener" style="color:var(--blue-ink);font-weight:700;">Chame no WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="lp-form-card reveal in" id="agendamento">
+      <h2>Agende sua consulta</h2>
+      <p class="sub">Preencha os dados abaixo. Nosso time entra em contato pelo WhatsApp para confirmar o melhor horário.</p>
+      <form id="agendamentoForm">
+        <div class="field">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
+        </div>
+        <div class="field">
+          <label for="tempo">Há quanto tempo sente essa dor?</label>
+          <select id="tempo" name="tempo" data-msg-field data-msg-label="Tempo de dor">
+            <option value="" disabled selected>Selecione uma opção</option>
+            <option>Menos de 6 meses</option>
+            <option>6 meses a 1 ano</option>
+            <option>1 a 5 anos</option>
+            <option>Mais de 5 anos</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="whatsapp">WhatsApp para contato</label>
+          <input type="tel" id="whatsapp" name="whatsapp" placeholder="(11) 99999-9999" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Quero agendar minha consulta</button>
+        <div class="form-success" id="formSuccess">Recebemos seus dados. Você será redirecionado ao WhatsApp para confirmar o agendamento.</div>
+        <p class="form-note">Ao enviar, você será direcionado ao WhatsApp da Carmen's Medicinals para dar continuidade ao agendamento. Seus dados não substituem a avaliação de um médico ou dentista prescritor.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+<div class="trust-bar">
+  <div class="trust-grid reveal-stag">
+    <div class="trust-item">
+      <div class="trust-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3.5v6c0 5-3.4 8.7-8 10.5-4.6-1.8-8-5.5-8-10.5v-6L12 2z" stroke="currentColor" stroke-width="1.8"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="trust-text"><strong>Autorizado Anvisa</strong><span>Importação via RDC 660</span></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M9 3h6l1 4h3v2h-1l-1.2 12H7.2L6 9H5V7h3l1-4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+      <div class="trust-text"><strong>Laudo em cada lote</strong><span>Rastreabilidade completa</span></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 21c4-3 7-6.5 7-11a7 7 0 10-14 0c0 4.5 3 8 7 11z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.8"/></svg></div>
+      <div class="trust-text"><strong>Prescrição médica</strong><span>Acompanhamento obrigatório</span></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M3 7h11v9H3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 10h4l3 3v3h-7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="18" r="1.6" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="18" r="1.6" stroke="currentColor" stroke-width="1.6"/></svg></div>
+      <div class="trust-text"><strong>Entrega nacional</strong><span>Todo o território brasileiro</span></div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- BLOCO 2 — BENEFÍCIOS POR CONDIÇÃO + JORNADA ATÉ O TRATAMENTO (fixo em todas as landing pages) -->
+<section id="jornada" class="journey" style="background:var(--paper);">
+  <div class="container">
+
+    <div class="section-head reveal">
+      <span class="eyebrow">Benefícios por condição</span>
+      <h2>Veja como o tratamento pode ajudar no que você está sentindo.</h2>
+      <p>Clique em "Ver tratamento" para entender os efeitos relatados em cada condição — e depois agende sua consulta.</p>
+    </div>
+    <div class="conditions-grid reveal-stag">
+      <div class="cond-card" data-cond="ansiedade">
+        <div class="cond-icon">◐</div>
+        <h3>Ansiedade</h3>
+        <p class="symptom">Crises frequentes que atrapalham o sono e a concentração.</p>
+        <button class="cond-toggle">Ver tratamento <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="cond-panel"><div class="cond-panel-inner">
+          <p class="label">Efeitos da terapia</p>
+          <ul>
+            <li>Ação ansiolítica por atuação no sistema endocanabinoide, sem o efeito sedativo típico de alguns ansiolíticos.</li>
+            <li>Redução relatada na frequência e intensidade das crises.</li>
+            <li>Melhora indireta da concentração ao reduzir a hiperativação constante.</li>
+          </ul>
+          <a href="https://wa.me/551151812020?text=Ol%C3%A1%21%20Quero%20agendar%20uma%20consulta%20sobre%20Ansiedade." target="_blank" rel="noopener" class="btn btn-primary">Falar sobre ansiedade</a>
+        </div></div>
+      </div>
+      <div class="cond-card" data-cond="insonia">
+        <div class="cond-icon">☾</div>
+        <h3>Insônia</h3>
+        <p class="symptom">Noites mal dormidas que comprometem o dia seguinte.</p>
+        <button class="cond-toggle">Ver tratamento <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="cond-panel"><div class="cond-panel-inner">
+          <p class="label">Efeitos da terapia</p>
+          <ul>
+            <li>Redução do tempo para adormecer (latência do sono).</li>
+            <li>Melhora relatada na qualidade do sono profundo.</li>
+            <li>Sem o padrão de dependência associado a hipnóticos convencionais.</li>
+          </ul>
+          <a href="https://wa.me/551151812020?text=Ol%C3%A1%21%20Quero%20agendar%20uma%20consulta%20sobre%20Ins%C3%B4nia." target="_blank" rel="noopener" class="btn btn-primary">Falar sobre insônia</a>
+        </div></div>
+      </div>
+      <div class="cond-card highlight" data-cond="dor-cronica">
+        <div class="cond-icon">✚</div>
+        <h3>Dor crônica</h3>
+        <p class="symptom">Dor persistente que não responde mais aos tratamentos comuns.</p>
+        <button class="cond-toggle">Ver tratamento <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="cond-panel"><div class="cond-panel-inner">
+          <p class="label">Efeitos da terapia</p>
+          <ul>
+            <li>Ação analgésica e anti-inflamatória combinada.</li>
+            <li>Potencial redução no uso de opioides e analgésicos de alto impacto.</li>
+            <li>Melhora relatada na mobilidade e na disposição diária.</li>
+          </ul>
+          <a href="https://wa.me/551151812020?text=Ol%C3%A1%21%20Quero%20agendar%20uma%20consulta%20sobre%20Dor%20cr%C3%B4nica." target="_blank" rel="noopener" class="btn btn-primary">Falar sobre dor crônica</a>
+        </div></div>
+      </div>
+      <div class="cond-card" data-cond="fibromialgia">
+        <div class="cond-icon">✷</div>
+        <h3>Fibromialgia</h3>
+        <p class="symptom">Dor generalizada, fadiga e sono não reparador.</p>
+        <button class="cond-toggle">Ver tratamento <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="cond-panel"><div class="cond-panel-inner">
+          <p class="label">Efeitos da terapia</p>
+          <ul>
+            <li>Redução da sensibilidade dolorosa generalizada.</li>
+            <li>Melhora do sono, um dos pilares do controle da fibromialgia.</li>
+            <li>Redução relatada da fadiga ao longo do tratamento.</li>
+          </ul>
+          <a href="https://wa.me/551151812020?text=Ol%C3%A1%21%20Quero%20agendar%20uma%20consulta%20sobre%20Fibromialgia." target="_blank" rel="noopener" class="btn btn-primary">Falar sobre fibromialgia</a>
+        </div></div>
+      </div>
+      <div class="cond-card" data-cond="epilepsia">
+        <div class="cond-icon">⚡</div>
+        <h3>Epilepsia</h3>
+        <p class="symptom">Crises que os tratamentos convencionais não controlam totalmente.</p>
+        <button class="cond-toggle">Ver tratamento <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="cond-panel"><div class="cond-panel-inner">
+          <p class="label">Efeitos da terapia</p>
+          <ul>
+            <li>Redução na frequência e intensidade de crises — o uso mais estudado do CBD, com reconhecimento internacional em síndromes específicas.</li>
+            <li>Atua como terapia adjuvante à medicação anticonvulsivante já em uso.</li>
+            <li>Acompanhamento médico ajusta a dose conforme a resposta individual.</li>
+          </ul>
+          <a href="https://wa.me/551151812020?text=Ol%C3%A1%21%20Quero%20agendar%20uma%20consulta%20sobre%20Epilepsia." target="_blank" rel="noopener" class="btn btn-primary">Falar sobre epilepsia</a>
+        </div></div>
+      </div>
+      <div class="cond-card" data-cond="enxaqueca">
+        <div class="cond-icon">☈</div>
+        <h3>Enxaqueca</h3>
+        <p class="symptom">Crises frequentes que incapacitam o dia inteiro.</p>
+        <button class="cond-toggle">Ver tratamento <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="cond-panel"><div class="cond-panel-inner">
+          <p class="label">Efeitos da terapia</p>
+          <ul>
+            <li>Possível redução na frequência das crises de enxaqueca.</li>
+            <li>Ação analgésica e anti-inflamatória durante episódios agudos.</li>
+            <li>Alívio relatado de náusea associada às crises.</li>
+          </ul>
+          <a href="https://wa.me/551151812020?text=Ol%C3%A1%21%20Quero%20agendar%20uma%20consulta%20sobre%20Enxaqueca." target="_blank" rel="noopener" class="btn btn-primary">Falar sobre enxaqueca</a>
+        </div></div>
+      </div>
+      <div class="cond-card" data-cond="autismo">
+        <div class="cond-icon">✦</div>
+        <h3>Autismo (TEA)</h3>
+        <p class="symptom">Irritabilidade, crises comportamentais e dificuldade para dormir.</p>
+        <button class="cond-toggle">Ver tratamento <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="cond-panel"><div class="cond-panel-inner">
+          <p class="label">Efeitos da terapia</p>
+          <ul>
+            <li>Redução relatada de comportamentos de agitação e irritabilidade em estudos observacionais.</li>
+            <li>Melhora do sono, com impacto direto na rotina familiar.</li>
+            <li>Tratamento conduzido sempre com equipe especializada em TEA.</li>
+          </ul>
+          <a href="https://wa.me/551151812020?text=Ol%C3%A1%21%20Quero%20agendar%20uma%20consulta%20sobre%20Autismo%20%28TEA%29." target="_blank" rel="noopener" class="btn btn-primary">Falar sobre TEA</a>
+        </div></div>
+      </div>
+      <div class="cond-card" data-cond="parkinson">
+        <div class="cond-icon">◑</div>
+        <h3>Parkinson</h3>
+        <p class="symptom">Tremores, rigidez muscular e sono fragmentado.</p>
+        <button class="cond-toggle">Ver tratamento <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="cond-panel"><div class="cond-panel-inner">
+          <p class="label">Efeitos da terapia</p>
+          <ul>
+            <li>Possível redução de tremores e rigidez em terapia adjuvante.</li>
+            <li>Melhora relatada na qualidade do sono.</li>
+            <li>Efeito neuroprotetor em investigação, sem substituir o tratamento neurológico de base.</li>
+          </ul>
+          <a href="https://wa.me/551151812020?text=Ol%C3%A1%21%20Quero%20agendar%20uma%20consulta%20sobre%20Parkinson." target="_blank" rel="noopener" class="btn btn-primary">Falar sobre Parkinson</a>
+        </div></div>
+      </div>
+      <div class="cond-card" data-cond="artrite">
+        <div class="cond-icon">✜</div>
+        <h3>Artrite</h3>
+        <p class="symptom">Dor e inchaço nas articulações que limitam o movimento.</p>
+        <button class="cond-toggle">Ver tratamento <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="cond-panel"><div class="cond-panel-inner">
+          <p class="label">Efeitos da terapia</p>
+          <ul>
+            <li>Ação anti-inflamatória local e sistêmica nas articulações.</li>
+            <li>Redução relatada da dor articular em repouso e movimento.</li>
+            <li>Melhora da mobilidade nas atividades do dia a dia.</li>
+          </ul>
+          <a href="https://wa.me/551151812020?text=Ol%C3%A1%21%20Quero%20agendar%20uma%20consulta%20sobre%20Artrite." target="_blank" rel="noopener" class="btn btn-primary">Falar sobre artrite</a>
+        </div></div>
+      </div>
+      <div class="cond-card" data-cond="tept">
+        <div class="cond-icon">◈</div>
+        <h3>TEPT / Estresse</h3>
+        <p class="symptom">Pesadelos, hipervigilância e ansiedade constante.</p>
+        <button class="cond-toggle">Ver tratamento <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="cond-panel"><div class="cond-panel-inner">
+          <p class="label">Efeitos da terapia</p>
+          <ul>
+            <li>Redução relatada de pesadelos e da hiperativação do sistema de estresse.</li>
+            <li>Melhora do sono, frequentemente o sintoma mais debilitante.</li>
+            <li>Atua como apoio complementar à psicoterapia, não como substituto.</li>
+          </ul>
+          <a href="https://wa.me/551151812020?text=Ol%C3%A1%21%20Quero%20agendar%20uma%20consulta%20sobre%20TEPT%20/%20Estresse." target="_blank" rel="noopener" class="btn btn-primary">Falar sobre TEPT</a>
+        </div></div>
+      </div>
+    </div>
+    <p class="stats-note">* Conteúdo educativo, com efeitos relatados em literatura e uso observacional — não constitui promessa de resultado nem substitui avaliação médica. Texto sujeito a revisão médica/regulatória antes da publicação.</p>
+
+    <div class="block-divider">
+      <div class="section-head reveal">
+        <span class="eyebrow">Como funciona</span>
+        <h2>Sua jornada até o tratamento.</h2>
+        <p>O mesmo processo que já funciona hoje na Carmen's — organizado para você entender cada etapa sem se perder na burocracia.</p>
+      </div>
+      <div class="stepper reveal" id="stepper">
+        <div class="stepper-line"><div class="stepper-line-fill" id="journeyFill"></div></div>
+        <div class="stepper-row">
+          <div class="step" data-step>
+            <div class="step-num"><span class="num-text">1</span><svg class="num-check" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l6 6L20 6" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="step-card"><span class="tag">Etapa 1</span><h3>Prescrição médica</h3><p>Consulta com médico ou dentista prescritor. A receita traz nome do paciente, posologia, data e registro (CRM/CRO).</p></div>
+          </div>
+          <div class="step" data-step>
+            <div class="step-num"><span class="num-text">2</span><svg class="num-check" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l6 6L20 6" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="step-card"><span class="tag">Etapa 2</span><h3>Autorização Anvisa</h3><p>Envio da documentação pelo Portal GOV.BR. Nosso time acompanha esse processo com você.</p></div>
+          </div>
+          <div class="step" data-step>
+            <div class="step-num"><span class="num-text">3</span><svg class="num-check" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l6 6L20 6" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="step-card"><span class="tag">Etapa 3</span><h3>Pedido de compra</h3><p>Com receita e autorização em mãos, você solicita a compra pelo formulário ou pelo WhatsApp comercial.</p></div>
+          </div>
+          <div class="step" data-step>
+            <div class="step-num"><span class="num-text">4</span><svg class="num-check" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l6 6L20 6" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="step-card"><span class="tag">Etapa 4</span><h3>Documentação</h3><p>Envio da receita, documento pessoal, comprovante de endereço e, se necessário, comprovante de vínculo.</p></div>
+          </div>
+          <div class="step" data-step>
+            <div class="step-num"><span class="num-text">5</span><svg class="num-check" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l6 6L20 6" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="step-card"><span class="tag">Etapa 5</span><h3>Pedido realizado</h3><p>Validamos toda a documentação enviada e damos seguimento ao envio do seu pedido.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- BLOCO 3 — QUEM JÁ SENTIU A DIFERENÇA + CTA FINAL -->
+<section id="depoimentos">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Histórias reais</span>
+      <h2>Quem já sentiu a diferença.</h2>
+      <p>Depoimentos de pacientes em tratamento acompanhados por nossos médicos prescritores.</p>
+    </div>
+    <div class="testi-row reveal-stag">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Depois de anos sem dormir direito por causa da dor, consegui uma noite inteira de sono já no primeiro mês de tratamento."</p>
+        <div class="testi-who"><div class="testi-avatar">M</div><div><strong>Paciente — nome fictício</strong><span>Tratamento para dor crônica</span></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Reduzi a quantidade de analgésico que tomava por dia. Consegui voltar a fazer caminhadas curtas."</p>
+        <div class="testi-who"><div class="testi-avatar">J</div><div><strong>Paciente — nome fictício</strong><span>Tratamento para dor crônica</span></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"O acompanhamento médico foi o diferencial. Cada ajuste de dose teve explicação e cuidado."</p>
+        <div class="testi-who"><div class="testi-avatar">S</div><div><strong>Paciente — nome fictício</strong><span>Tratamento para dor crônica</span></div></div>
+      </div>
+    </div>
+    <p class="stats-note">* Depoimentos ilustrativos, com nomes fictícios — substituir por relatos reais e autorizados pelos pacientes antes da publicação. Os efeitos descritos são relatos individuais e não constituem promessa de resultado.</p>
+
+    <div class="cta-final reveal">
+      <h2>Pronto para agendar sua consulta?</h2>
+      <p>Sem compromisso. É a melhor forma de entender se o tratamento com Cannabis Medicinal é indicado para o seu caso de dor crônica.</p>
+      <a href="#agendamento" class="btn btn-primary">Agendar consulta agora</a>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="container">
+    <div class="footer-row">
+      <div>
+        <div class="logo" style="margin-bottom:10px;">carmen's<span class="dot">.</span> medicinals</div>
+        <p class="disclaimer">Este material é educativo e não substitui consulta médica. O tratamento com Cannabis Medicinal depende de avaliação e prescrição por médico ou dentista habilitado.</p>
+      </div>
+      <div class="footer-contact">
+        <strong>+55 11 5181-2020</strong>
+        sac@carmensmedicinals.com<br>Seg. a sex. – 8h às 17h
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Carmen's Medicinals Brazil Importação e Comercialização de Produtos Farmacêuticos LTDA — CNPJ 36.515.667/0001-74</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/551151812020" class="wa-fab" aria-label="Falar no WhatsApp" target="_blank" rel="noopener">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M17 14.2c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1s-.8 1-.9 1.2-.3.2-.6 0a8 8 0 01-2.3-1.5 8.7 8.7 0 01-1.6-2c-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5s0-.4 0-.5L8.9 6.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4a3.5 3.5 0 00-1.1 2.6c0 1.5 1.1 3 1.3 3.2.1.2 2.2 3.4 5.4 4.7.8.3 1.4.5 1.8.6.8.3 1.5.2 2-.1.6-.4 1.9-1.5 2.1-1.9.2-.4.2-.7.2-.8-.1-.1-.3-.2-.7-.4z" fill="#fff"/><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.5A10 10 0 1012 2z" stroke="#fff" stroke-width="1.6"/></svg>
+</a>
+
+
+<script>
+
+(function(){
+  var header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', function(){ header.classList.toggle('scrolled', window.scrollY > 30); });
+
+  var revealEls = document.querySelectorAll('.reveal, .reveal-stag');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.16 });
+  revealEls.forEach(function(el){ io.observe(el); });
+
+  var steps = document.querySelectorAll('.step');
+  var fill = document.getElementById('journeyFill');
+  function updateJourney(){
+    var activeCount = 0;
+    steps.forEach(function(step){
+      var rect = step.getBoundingClientRect();
+      var trigger = window.innerHeight * 0.8;
+      if (rect.top < trigger) activeCount++;
+    });
+    steps.forEach(function(step, i){
+      step.classList.remove('active','current','completed');
+      if (i < activeCount - 1) { step.classList.add('active','completed'); }
+      else if (i === activeCount - 1) { step.classList.add('active','current'); }
+    });
+    if (fill) {
+      var pct = activeCount / steps.length * 100;
+      fill.style.width = pct + '%';
+      fill.classList.toggle('filling', activeCount > 0 && activeCount < steps.length);
+    }
+  }
+  window.addEventListener('scroll', updateJourney);
+  updateJourney();
+
+  document.querySelectorAll('.cond-card').forEach(function(card){
+    var toggle = card.querySelector('.cond-toggle');
+    var panel = card.querySelector('.cond-panel');
+    if (!toggle || !panel) return;
+    toggle.addEventListener('click', function(){
+      var isOpen = card.classList.contains('open');
+      if (!isOpen) { card.classList.add('open'); panel.style.maxHeight = panel.scrollHeight + 'px'; }
+      else { card.classList.remove('open'); panel.style.maxHeight = null; }
+    });
+    if (card.classList.contains('highlight')) {
+      card.classList.add('open');
+      panel.style.maxHeight = panel.scrollHeight + 'px';
+    }
+  });
+
+  var form = document.getElementById('agendamentoForm');
+  if (form) {
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var data = new FormData(form);
+      var nome = (data.get('nome') || '').trim();
+      var whats = (data.get('whatsapp') || '').trim();
+      if (!nome || !whats) return;
+      var linhas = ['Olá! Quero agendar uma consulta.', 'Nome: ' + nome, 'WhatsApp: ' + whats];
+      form.querySelectorAll('[data-msg-field]').forEach(function(el){
+        var val = (data.get(el.name) || '').trim();
+        if (val) linhas.push(el.dataset.msgLabel + ': ' + val);
+      });
+      var msg = encodeURIComponent(linhas.join('\n'));
+      var success = document.getElementById('formSuccess');
+      if (success) success.classList.add('show');
+      window.open('https://wa.me/551151812020?text=' + msg, '_blank');
+    });
+  }
+})();
+
+</script>
+</body>
+</html>
